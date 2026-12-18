@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Vocab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="touch.png">
+  <link rel="preload" href="garamond.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5.5 4.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v17L12 17l-6.5 4.5z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3m3.5 0-1 15h-11l-1-15M10 10v7m4-7v7"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="icon.svg" width="36" alt="">Vocab</div>
+    <button id="open" aria-haspopup="dialog">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16m4-14v14m4-15 4-1 3 15-4 1z"/></svg>
+      Mis libros
+    </button>
+  </header>
+  <main hidden>
+    <section class="book">
+      <h1 id="title"></h1>
+      <p id="author"></p>
+      <button id="showAll" hidden>Guardadas · Ver todas</button>
+    </section>
+    <div class="stack">
+      <button id="card" aria-live="polite" aria-atomic="true">
+        <span id="front">
+          <img class="sprig" src="sprig.svg" alt="">
+          <span id="word"></span>
+          <span id="variant"></span>
+          <span id="type"></span>
+        </span>
+        <span id="back" hidden>
+          <span id="term"></span>
+          <span id="translation"></span>
+          <span id="context"></span>
+        </span>
+        <span class="hint">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5m11-2a8.2 8.2 0 0 0-15-3m-1 5a8.2 8.2 0 0 0 15 3"/></svg>
+          Toca para girar
+        </span>
+      </button>
+      <button id="save" aria-label="Guardar palabra" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#bookmark"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Tarjetas">
+      <button id="prev" aria-label="Palabra anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="count"><b id="current"></b> <span>/</span> <span id="total"></span></span>
+      <button id="next" aria-label="Palabra siguiente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </nav>
+  </main>
+  <dialog aria-labelledby="library-title">
+    <div class="library">
+      <div class="heading">
+        <h2 id="library-title">Mis libros</h2>
+        <button id="close" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div id="books"></div>
+      <input id="file" type="file" hidden>
+      <button id="add"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Importar .vocab</button>
+      <p id="notice" role="status">Los libros que importes se guardan en este dispositivo.</p>
+    </div>
+  </dialog>
+  <p id="error" role="alert" hidden></p>
+  <noscript>Activa JavaScript para repasar tus palabras.</noscript>
+</body>
+</html>
